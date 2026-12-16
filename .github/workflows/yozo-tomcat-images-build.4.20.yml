@@ -53,6 +53,7 @@ jobs:
            sed -i s#IMAGE_TAG#${{ github.event.inputs.tag }}#g ./yozo-tomcat/4.20/Dockerfile
            sed -i s#IMAGE_TAG#${{ github.event.inputs.tag }}#g ./yozo-tomcat/4.20/Dockerfile_env
            sed -i s#IMAGE_TAG#${{ github.event.inputs.tag }}#g ./yozo-tomcat/4.20/Dockerfile_redis
+           sed -i s#IMAGE_TAG#${{ github.event.inputs.tag }}#g ./yozo-tomcat/4.20/Dockerfile_dz
            sed -i s#IMAGE_TAG#${{ github.event.inputs.tag }}#g ./yozo-tomcat/4.20/Dockerfile_sp
            sed -i s#IMAGE_TAG#${{ github.event.inputs.tag }}#g ./yozo-tomcat/4.20/Dockerfile_sp_redis
 
@@ -69,6 +70,9 @@ jobs:
           
           docker buildx build --platform "${{ github.event.inputs.platforms || 'linux/amd64,linux/arm64' }}" --push -t "$image"-redis  -f yozo-tomcat/4.20/Dockerfile_redis .
           # skopeo copy --all --format v2s2 docker://${{ env.DOCKER_REGISTRY }}/"$image"-redis docker://registry.cn-hangzhou.aliyuncs.com/chtsen-sysnc/${{ env.YOZO_IMAGE_NAME }}:${{ github.event.inputs.tag }}-uuid-redis
+
+          docker buildx build --platform "${{ github.event.inputs.platforms || 'linux/amd64,linux/arm64' }}" --push -t "$image"-dz  -f yozo-tomcat/4.20/Dockerfile_dz .
+          # skopeo copy --all --format v2s2 docker://${{ env.DOCKER_REGISTRY }}/"$image"-dz docker://registry.cn-hangzhou.aliyuncs.com/chtsen-sysnc/${{ env.YOZO_IMAGE_NAME }}:${{ github.event.inputs.tag }}-uuid-dz
           
           docker buildx build --platform "${{ github.event.inputs.platforms || 'linux/amd64,linux/arm64' }}" --push -t "$image"-sp  -f yozo-tomcat/4.20/Dockerfile_sp .
           # skopeo copy --all --format v2s2 docker://${{ env.DOCKER_REGISTRY }}/"$image"-sp docker://registry.cn-hangzhou.aliyuncs.com/chtsen-sysnc/${{ env.YOZO_IMAGE_NAME }}:${{ github.event.inputs.tag }}-uuid-sp      
