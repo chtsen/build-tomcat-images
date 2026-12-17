@@ -4,5 +4,5 @@ COPY ./tools/redis/redis.conf /opt/yozo/conf/redis/
 
 RUN set -ex && \ 
     apt-get update && \
-    apt-get install redis -y && \
+    apt-get install --no-install-recommends redis -y && \
     rm -rf  /var/lib/apt/lists/*
