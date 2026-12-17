@@ -34,7 +34,7 @@ RUN set -ex && \
     groupadd -g 1099 yozo && \
     useradd -m -g 1099 -u 1099 yozo && \
     apt-get update && \
-    apt-get install sudo language-pack-zh-han* libxrender1 libxext6 libssl-dev curl openjdk-17-jdk -y && \
+    apt-get install --no-install-recommends sudo language-pack-zh-han* libxrender1 libxext6 libssl-dev curl openjdk-17-jdk -y && \
     apt-get clean && \
     echo "yozo ALL=(ALL)       NOPASSWD:ALL" >> /etc/sudoers && \
     curl -k -u temp:releases@2022 -SsLf -O "https://releases.yozosoft.com:4431/fcs/tools/jdk/YOZO_Jre_${OS_ARCH}_${YOZO_JRE_V}.tar.gz"   && \
